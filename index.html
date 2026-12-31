@@ -580,12 +580,12 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: 5 Uncommon Questions -->
+    <!-- SCREEN 2: Questions to learn Rittu's preferences -->
     <section class="screen" id="screen-2">
       <div class="section-head">
         <div class="pill">Step 2 · No “Kuch Nhi” Allowed</div>
         <h2>Tell Me More About You</h2>
-        <p>These are five simple questions about the little things that matter to you. Answer honestly. Your answers will appear on your New Year keepsake at the end.</p>
+        <p>Some fun questions about you, plus a few favourites so Bhuvi can learn what you enjoy. The first five are required; the favourites section is completely optional.</p>
       </div>
 
       <form class="form-card" id="rittu-form" onsubmit="handleFinish(event)">
@@ -617,6 +617,39 @@
         <div class="field">
           <label for="q5">5. One thing you want Bhuvi to notice or do more in 2027?</label>
           <input type="text" id="q5" placeholder="Tell me one thing you would like from me..." required />
+        </div>
+
+        <div class="field" style="padding-top:8px;border-top:1px dashed var(--border);">
+          <h3 style="font-size:21px;margin-bottom:6px;">A little more about your favourites ✨</h3>
+          <p style="color:var(--muted);font-size:13px;">These are optional. Share as much or as little as you like.</p>
+        </div>
+        <div class="field">
+          <label for="q6">6. What food or snack could you happily eat anytime?</label>
+          <input type="text" id="q6" placeholder="Your favourite food, snack or dessert..." />
+        </div>
+        <div class="field">
+          <label for="q7">7. What kind of music do you enjoy most?</label>
+          <input type="text" id="q7" placeholder="Favourite songs, artists or music mood..." />
+        </div>
+        <div class="field">
+          <label for="q8">8. What do you usually enjoy watching?</label>
+          <input type="text" id="q8" placeholder="Movies, series, genres, creators..." />
+        </div>
+        <div class="field">
+          <label for="q9">9. What is your idea of a perfect day out?</label>
+          <input type="text" id="q9" placeholder="Where would you go and what would you do?" />
+        </div>
+        <div class="field">
+          <label for="q10">10. What little things make you genuinely happy?</label>
+          <input type="text" id="q10" placeholder="Small joys, surprises or everyday things..." />
+        </div>
+        <div class="field">
+          <label for="q11">11. Is there a hobby or skill you want to try?</label>
+          <input type="text" id="q11" placeholder="Something new you would love to explore..." />
+        </div>
+        <div class="field">
+          <label for="q12">12. What kind of gifts do you like receiving?</label>
+          <input type="text" id="q12" placeholder="Useful, handmade, surprises, experiences, or anything else..." />
         </div>
 
         <div class="error-msg" id="error-msg"></div>
@@ -692,7 +725,7 @@
       const next = document.getElementById('to-questions-btn');
       progress.innerHTML = '<strong>' + count + ' of 3</strong> envelopes unlocked · ' + (count === 3 ? 'All secrets found. You are ready!' : 'Open ' + (3 - count) + ' more to unlock the next step.');
       next.disabled = count !== 3;
-      next.textContent = count === 3 ? 'Continue to 5 Questions →' : 'Unlock all 3 envelopes first 🔒';
+      next.textContent = count === 3 ? 'Continue to Your Questions →' : 'Unlock all 3 envelopes first 🔒';
     }
 
     function goTo(index) {
@@ -754,9 +787,22 @@
         ["One tiny habit that calms me", q2],
         ["My uncommon wish for 2027", q3],
         ["My secret comfort plan", selectedComfort],
-        ["What I want Bhuvi to notice more", q5],
-        ["Unlocked Coupon", "1 zero-excuses day out (Rittu picks food, playlist & timing)"]
+        ["What I want Bhuvi to notice more", q5]
       ];
+      const preferenceQuestions = [
+        ["Favourite food or snack", "q6"],
+        ["Music I enjoy", "q7"],
+        ["What I like watching", "q8"],
+        ["My perfect day out", "q9"],
+        ["Little things that make me happy", "q10"],
+        ["A hobby or skill I want to try", "q11"],
+        ["Gifts I like receiving", "q12"]
+      ];
+      preferenceQuestions.forEach(([label, id]) => {
+        const answer = document.getElementById(id).value.trim();
+        if (answer) entries.push([label, answer]);
+      });
+      entries.push(["Unlocked Coupon", "1 zero-excuses day out (Rittu picks food, playlist & timing)"]);
 
       const list = document.getElementById('answer-list');
       list.innerHTML = "";
