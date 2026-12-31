@@ -293,6 +293,31 @@
       border-top: 1px dashed rgba(230, 188, 115, 0.24);
     }
 
+    .game-progress {
+      margin: -6px 0 20px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(230, 188, 115, 0.06);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    .game-progress strong { color: var(--gold); }
+    .surprise-box {
+      margin: 0 0 22px;
+      padding: 18px;
+      border: 1px solid rgba(224, 143, 164, 0.32);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(224,143,164,.09), rgba(230,188,115,.07));
+      text-align: center;
+    }
+    .surprise-box h3 { font-size: 20px; margin-bottom: 6px; }
+    .surprise-box p { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    #side-quest { min-height: 24px; color: var(--text); font-size: 14px; font-weight: 600; margin-top: 12px; }
+    .flip-card:focus-visible, .btn:focus-visible, .chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
     /* Questions Form */
     .form-card {
       background: var(--surface);
@@ -510,8 +535,9 @@
         <p>Tap each envelope to open it and read its message. Then continue when you’re ready.</p>
       </div>
 
+      <div class="game-progress" id="game-progress" aria-live="polite"><strong>0 of 3</strong> envelopes unlocked · Open all three to unlock the next step.</div>
       <div class="card-grid">
-        <div class="flip-card" onclick="openCard(this)">
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="openCard(this)" onkeydown="cardKey(event,this)">
           <div class="card-top">
             <span class="card-title">Envelope 01 · The Truth About “Kuch Nhi”</span>
             <span class="card-badge">Tap to open</span>
@@ -521,7 +547,7 @@
           </div>
         </div>
 
-        <div class="flip-card" onclick="openCard(this)">
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="openCard(this)" onkeydown="cardKey(event,this)">
           <div class="card-top">
             <span class="card-title">Envelope 02 · A Tiny Quiet Habit</span>
             <span class="card-badge">Tap to open</span>
@@ -542,9 +568,15 @@
         </div>
       </div>
 
+      <div class="surprise-box">
+        <h3>🎲 A tiny 2027 side quest</h3>
+        <p>Need a random little challenge? Tap below and see what you get.</p>
+        <button type="button" class="btn btn-ghost" onclick="getSideQuest()">Give me a side quest</button>
+        <div id="side-quest" aria-live="polite">Your next mini-adventure is waiting…</div>
+      </div>
       <div class="btn-row">
         <button class="btn btn-ghost" onclick="goTo(0)">← Back</button>
-        <button class="btn btn-primary" id="to-questions-btn" onclick="goTo(2)">Continue to 5 Questions →</button>
+        <button class="btn btn-primary" id="to-questions-btn" onclick="goTo(2)" disabled>Unlock all 3 envelopes first 🔒</button>
       </div>
     </section>
 
@@ -629,6 +661,39 @@
   <script>
     let currentScreen = 0;
     let selectedComfort = "";
+    let openedCards = new Set();
+
+    const sideQuests = [
+      "Pick a song for your 2027 main-character moment. 🎧",
+      "Plan a snack break and rate it like a food critic. 🍟",
+      "Take a photo of something unexpectedly pretty today. 📸",
+      "Choose one new thing to try before the month ends. ✨",
+      "Make a 3-song playlist for your next little adventure. 🎶",
+      "Find the funniest thing around you and give it a title. 😄",
+      "Choose a place you would love to explore this year. 🗺️"
+    ];
+
+    function getSideQuest() {
+      const options = sideQuests.filter((quest) => quest !== document.getElementById('side-quest').textContent);
+      const quest = options[Math.floor(Math.random() * options.length)];
+      document.getElementById('side-quest').textContent = quest;
+    }
+
+    function cardKey(event, card) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openCard(card);
+      }
+    }
+
+    function updateGameProgress() {
+      const count = openedCards.size;
+      const progress = document.getElementById('game-progress');
+      const next = document.getElementById('to-questions-btn');
+      progress.innerHTML = '<strong>' + count + ' of 3</strong> envelopes unlocked · ' + (count === 3 ? 'All secrets found. You are ready!' : 'Open ' + (3 - count) + ' more to unlock the next step.');
+      next.disabled = count !== 3;
+      next.textContent = count === 3 ? 'Continue to 5 Questions →' : 'Unlock all 3 envelopes first 🔒';
+    }
 
     function goTo(index) {
       document.querySelectorAll('.screen').forEach((el, i) => {
@@ -646,8 +711,14 @@
 
     function openCard(card) {
       card.classList.toggle('open');
+      const isOpen = card.classList.contains('open');
       const badge = card.querySelector('.card-badge');
-      badge.textContent = card.classList.contains('open') ? 'Unlocked ✓' : 'Tap to open';
+      badge.textContent = isOpen ? 'Unlocked ✓' : 'Tap to open';
+      card.setAttribute('aria-expanded', String(isOpen));
+      const index = Array.from(document.querySelectorAll('#screen-1 .flip-card')).indexOf(card);
+      if (isOpen) openedCards.add(index);
+      else openedCards.delete(index);
+      updateGameProgress();
     }
 
     document.querySelectorAll('#chip-group .chip').forEach((chip) => {
