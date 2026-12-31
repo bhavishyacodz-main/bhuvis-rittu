@@ -380,6 +380,8 @@
       transition: all 0.2s ease;
     }
 
+    .chip-group { align-items: stretch; }
+    .chip { border-radius: 14px; text-align: left; line-height: 1.4; flex: 1 1 220px; }
     .chip.selected {
       background: var(--gold);
       color: #16101c;
@@ -585,78 +587,87 @@
       <div class="section-head">
         <div class="pill">Step 2 · No “Kuch Nhi” Allowed</div>
         <h2>Tell Me More About You</h2>
-        <p>Some fun questions about you, plus a few favourites so Bhuvi can learn what you enjoy. The first five are required; the favourites section is completely optional.</p>
+        <p>Eight unusual what-if choices. Pick the option that feels most like you — no typing, no boring favourites list.</p>
       </div>
 
       <form class="form-card" id="rittu-form" onsubmit="handleFinish(event)">
         <div class="field">
-          <label for="q1">1. What does your “kuch nhi” actually mean most of the time?</label>
-          <textarea id="q1" placeholder="Tell me honestly. I’m listening..." required></textarea>
-        </div>
-
-        <div class="field">
-          <label for="q2">2. One tiny habit or moment that instantly calms your mind?</label>
-          <input type="text" id="q2" placeholder="A small thing that makes you feel better..." required />
-        </div>
-
-        <div class="field">
-          <label for="q3">3. A weird, secret, or uncommon wish you have for 2027?</label>
-          <input type="text" id="q3" placeholder="It can be a big wish or a tiny one..." required />
-        </div>
-
-        <div class="field">
-          <label>4. Pick the comfort plan you’d secretly pick right now:</label>
-          <div class="chip-group" id="chip-group">
-            <button type="button" class="chip" data-value="Late-night ice cream run">Late-night ice cream run</button>
-            <button type="button" class="chip" data-value="Hot chai & deep talk">Hot chai &amp; deep talk</button>
-            <button type="button" class="chip" data-value="Crispy street food & drive">Street food &amp; drive</button>
-            <button type="button" class="chip" data-value="Cozy movie + junk snacks">Cozy movie + snacks</button>
+          <label>1. You find a hidden door in a place you know well. What is behind it?</label>
+          <div class="chip-group" data-question="q1">
+            <button type="button" class="chip" data-value="A room where every forgotten dream becomes real">A room where forgotten dreams become real</button>
+            <button type="button" class="chip" data-value="A portal to one random day in the future">A portal to one random day in the future</button>
+            <button type="button" class="chip" data-value="A tiny cinema showing memories I have not made yet">A cinema showing memories I have not made yet</button>
+            <button type="button" class="chip" data-value="A secret library containing stories about me">A secret library containing stories about me</button>
           </div>
         </div>
-
         <div class="field">
-          <label for="q5">5. One thing you want Bhuvi to notice or do more in 2027?</label>
-          <input type="text" id="q5" placeholder="Tell me one thing you would like from me..." required />
-        </div>
-
-        <div class="field" style="padding-top:8px;border-top:1px dashed var(--border);">
-          <h3 style="font-size:21px;margin-bottom:6px;">A little more about your favourites ✨</h3>
-          <p style="color:var(--muted);font-size:13px;">These are optional. Share as much or as little as you like.</p>
-        </div>
-        <div class="field">
-          <label for="q6">6. What food or snack could you happily eat anytime?</label>
-          <input type="text" id="q6" placeholder="Your favourite food, snack or dessert..." />
+          <label>2. You get one completely useless-but-magical superpower. Which one?</label>
+          <div class="chip-group" data-question="q2">
+            <button type="button" class="chip" data-value="Know which song someone is thinking of">Know the song someone is thinking of</button>
+            <button type="button" class="chip" data-value="Make any food appear, but only once a day">Summon any food once a day</button>
+            <button type="button" class="chip" data-value="Pause awkward moments for ten seconds">Pause awkward moments for 10 seconds</button>
+            <button type="button" class="chip" data-value="Understand what cats are silently judging">Understand what cats are judging</button>
+          </div>
         </div>
         <div class="field">
-          <label for="q7">7. What kind of music do you enjoy most?</label>
-          <input type="text" id="q7" placeholder="Favourite songs, artists or music mood..." />
+          <label>3. A mystery train arrives. The destination changes every time you blink. Where do you hope it stops?</label>
+          <div class="chip-group" data-question="q3">
+            <button type="button" class="chip" data-value="A quiet town where nobody knows my name">A quiet town where nobody knows me</button>
+            <button type="button" class="chip" data-value="A glowing night market on another planet">A night market on another planet</button>
+            <button type="button" class="chip" data-value="A seaside café during a thunderstorm">A seaside café in a thunderstorm</button>
+            <button type="button" class="chip" data-value="A mountain cabin with an unlimited snack cupboard">A mountain cabin with unlimited snacks</button>
+          </div>
         </div>
         <div class="field">
-          <label for="q8">8. What do you usually enjoy watching?</label>
-          <input type="text" id="q8" placeholder="Movies, series, genres, creators..." />
+          <label>4. Your day has gone completely off-script. What kind of plot twist would save it?</label>
+          <div class="chip-group" data-question="q4">
+            <button type="button" class="chip" data-value="An unexpected mini road trip">An unexpected mini road trip</button>
+            <button type="button" class="chip" data-value="A surprise plan with my favourite person">A surprise plan with my favourite person</button>
+            <button type="button" class="chip" data-value="A new place and a food discovery">A new place and a food discovery</button>
+            <button type="button" class="chip" data-value="Cancel everything and have a peaceful reset">Cancel everything and reset peacefully</button>
+          </div>
         </div>
         <div class="field">
-          <label for="q9">9. What is your idea of a perfect day out?</label>
-          <input type="text" id="q9" placeholder="Where would you go and what would you do?" />
+          <label>5. You are curating a very strange museum about yourself. What gets the biggest display?</label>
+          <div class="chip-group" data-question="q5">
+            <button type="button" class="chip" data-value="My most random thoughts">My most random thoughts</button>
+            <button type="button" class="chip" data-value="Things I pretend not to care about">Things I pretend not to care about</button>
+            <button type="button" class="chip" data-value="My funniest accidental moments">My funniest accidental moments</button>
+            <button type="button" class="chip" data-value="Tiny objects with oddly specific memories">Tiny objects with oddly specific memories</button>
+          </div>
         </div>
         <div class="field">
-          <label for="q10">10. What little things make you genuinely happy?</label>
-          <input type="text" id="q10" placeholder="Small joys, surprises or everyday things..." />
+          <label>6. You can keep one tiny ritual for the rest of the year. Which feels most like you?</label>
+          <div class="chip-group" data-question="q6">
+            <button type="button" class="chip" data-value="A monthly mystery day with no plan">A monthly mystery day with no plan</button>
+            <button type="button" class="chip" data-value="A personal soundtrack for every mood">A soundtrack for every mood</button>
+            <button type="button" class="chip" data-value="Collecting one beautiful little thing each month">Collect one beautiful little thing each month</button>
+            <button type="button" class="chip" data-value="Trying something new before I can overthink it">Try something before I overthink it</button>
+          </div>
         </div>
         <div class="field">
-          <label for="q11">11. Is there a hobby or skill you want to try?</label>
-          <input type="text" id="q11" placeholder="Something new you would love to explore..." />
+          <label>7. A time capsule can preserve one feeling, not an object. What would you save?</label>
+          <div class="chip-group" data-question="q7">
+            <button type="button" class="chip" data-value="The freedom of laughing without a reason">Laughing without a reason</button>
+            <button type="button" class="chip" data-value="The calm of being completely understood">Being completely understood</button>
+            <button type="button" class="chip" data-value="The excitement just before an adventure">The moment before an adventure</button>
+            <button type="button" class="chip" data-value="The comfort of having nowhere else to be">Having nowhere else to be</button>
+          </div>
         </div>
         <div class="field">
-          <label for="q12">12. What kind of gifts do you like receiving?</label>
-          <input type="text" id="q12" placeholder="Useful, handmade, surprises, experiences, or anything else..." />
+          <label>8. Pick your role in a completely unserious 2027 adventure team.</label>
+          <div class="chip-group" data-question="q8">
+            <button type="button" class="chip" data-value="The strategist who secretly causes the chaos">The strategist who secretly causes chaos</button>
+            <button type="button" class="chip" data-value="The snack manager and morale officer">Snack manager and morale officer</button>
+            <button type="button" class="chip" data-value="The explorer who ignores the map">The explorer who ignores the map</button>
+            <button type="button" class="chip" data-value="The photographer collecting proof of everything">The photographer collecting proof of everything</button>
+          </div>
         </div>
-
-        <div class="error-msg" id="error-msg"></div>
-
+        <p style="color:var(--muted);font-size:13px;">Choose one answer for each. There are no wrong answers — and you can change any choice before submitting.</p>
+        <div class="error-msg" id="error-msg" aria-live="polite"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-ghost" onclick="goTo(1)">← Back</button>
-          <button type="submit" class="btn btn-primary">Generate My 2027 Pass ✨</button>
+          <button type="submit" class="btn btn-primary">Reveal My 2027 Character Profile ✨</button>
         </div>
       </form>
     </section>
@@ -693,23 +704,22 @@
 
   <script>
     let currentScreen = 0;
-    let selectedComfort = "";
-    let openedCards = new Set();
+    const selectedAnswers = {};
 
     const sideQuests = [
-      "Pick a song for your 2027 main-character moment. 🎧",
-      "Plan a snack break and rate it like a food critic. 🍟",
-      "Take a photo of something unexpectedly pretty today. 📸",
-      "Choose one new thing to try before the month ends. ✨",
-      "Make a 3-song playlist for your next little adventure. 🎶",
-      "Find the funniest thing around you and give it a title. 😄",
-      "Choose a place you would love to explore this year. 🗺️"
+      "Invent a name for a café that only opens at 2:17 a.m. ☕",
+      "Choose an ordinary object and give it a dramatic backstory. 🎭",
+      "Make a 3-song soundtrack for a fictional heist. 🎧",
+      "Find something shaped like a tiny cloud and photograph it. ☁️",
+      "Create a secret handshake with absolutely unnecessary steps. 🤝",
+      "Describe today like it is the trailer for a mystery film. 🎬",
+      "Pick a random colour and let it decide your next snack. 🎨"
     ];
 
     function getSideQuest() {
-      const options = sideQuests.filter((quest) => quest !== document.getElementById('side-quest').textContent);
-      const quest = options[Math.floor(Math.random() * options.length)];
-      document.getElementById('side-quest').textContent = quest;
+      const output = document.getElementById('side-quest');
+      const options = sideQuests.filter((quest) => quest !== output.textContent);
+      output.textContent = options[Math.floor(Math.random() * options.length)];
     }
 
     function cardKey(event, card) {
@@ -729,24 +739,17 @@
     }
 
     function goTo(index) {
-      document.querySelectorAll('.screen').forEach((el, i) => {
-        el.classList.toggle('active', i === index);
-      });
-      document.querySelectorAll('.dot').forEach((dot, i) => {
-        dot.classList.toggle('active', i === index);
-      });
+      document.querySelectorAll('.screen').forEach((el, i) => el.classList.toggle('active', i === index));
+      document.querySelectorAll('.dot').forEach((dot, i) => dot.classList.toggle('active', i === index));
       currentScreen = index;
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (index === 3) {
-        launchConfetti();
-      }
+      if (index === 3) launchConfetti();
     }
 
     function openCard(card) {
       card.classList.toggle('open');
       const isOpen = card.classList.contains('open');
-      const badge = card.querySelector('.card-badge');
-      badge.textContent = isOpen ? 'Unlocked ✓' : 'Tap to open';
+      card.querySelector('.card-badge').textContent = isOpen ? 'Unlocked ✓' : 'Tap to open';
       card.setAttribute('aria-expanded', String(isOpen));
       const index = Array.from(document.querySelectorAll('#screen-1 .flip-card')).indexOf(card);
       if (isOpen) openedCards.add(index);
@@ -754,72 +757,61 @@
       updateGameProgress();
     }
 
-    document.querySelectorAll('#chip-group .chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#chip-group .chip').forEach((c) => c.classList.remove('selected'));
-        chip.classList.add('selected');
-        selectedComfort = chip.dataset.value;
+    document.querySelectorAll('.chip-group[data-question]').forEach((group) => {
+      group.querySelectorAll('.chip').forEach((chip) => {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.addEventListener('click', () => {
+          group.querySelectorAll('.chip').forEach((choice) => {
+            choice.classList.remove('selected');
+            choice.setAttribute('aria-pressed', 'false');
+          });
+          chip.classList.add('selected');
+          chip.setAttribute('aria-pressed', 'true');
+          selectedAnswers[group.dataset.question] = chip.dataset.value;
+          document.getElementById('error-msg').textContent = '';
+        });
       });
     });
 
     function handleFinish(e) {
       e.preventDefault();
       const err = document.getElementById('error-msg');
-      const q1 = document.getElementById('q1').value.trim();
-      const q2 = document.getElementById('q2').value.trim();
-      const q3 = document.getElementById('q3').value.trim();
-      const q5 = document.getElementById('q5').value.trim();
-
-      if (!selectedComfort) {
-        err.textContent = "Pick one comfort plan in Question 4 first!";
+      const questionGroups = Array.from(document.querySelectorAll('.chip-group[data-question]'));
+      const unanswered = questionGroups.filter((group) => !selectedAnswers[group.dataset.question]);
+      if (unanswered.length) {
+        err.textContent = 'Choose an option for all ' + questionGroups.length + ' questions first. You have ' + unanswered.length + ' left.';
+        unanswered[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
 
-      if (q1.toLowerCase() === 'kuch nhi' || q5.toLowerCase() === 'kuch nhi') {
-        err.textContent = "Haha nice try! No 'kuch nhi' allowed tonight 😄";
-        return;
-      }
-
-      err.textContent = "";
-
-      const entries = [
-        ["What my 'kuch nhi' actually means", q1],
-        ["One tiny habit that calms me", q2],
-        ["My uncommon wish for 2027", q3],
-        ["My secret comfort plan", selectedComfort],
-        ["What I want Bhuvi to notice more", q5]
+      const prompts = [
+        'The secret door I would open',
+        'My oddly specific superpower',
+        'Where the mystery train should stop',
+        'My perfect plot twist',
+        'The exhibit in my strange museum',
+        'My tiny yearly ritual',
+        'The feeling I would save',
+        'My role in the 2027 adventure'
       ];
-      const preferenceQuestions = [
-        ["Favourite food or snack", "q6"],
-        ["Music I enjoy", "q7"],
-        ["What I like watching", "q8"],
-        ["My perfect day out", "q9"],
-        ["Little things that make me happy", "q10"],
-        ["A hobby or skill I want to try", "q11"],
-        ["Gifts I like receiving", "q12"]
-      ];
-      preferenceQuestions.forEach(([label, id]) => {
-        const answer = document.getElementById(id).value.trim();
-        if (answer) entries.push([label, answer]);
-      });
-      entries.push(["Unlocked Coupon", "1 zero-excuses day out (Rittu picks food, playlist & timing)"]);
+      const entries = prompts.map((prompt, index) => [prompt, selectedAnswers['q' + (index + 1)]]);
+      entries.push(['Unlocked Coupon', 'One zero-excuses day out — Rittu picks the food, playlist and timing.']);
 
       const list = document.getElementById('answer-list');
-      list.innerHTML = "";
-      entries.forEach(([q, a]) => {
+      list.innerHTML = '';
+      entries.forEach(([question, answer]) => {
         const item = document.createElement('div');
         item.className = 'answer-item';
         const qEl = document.createElement('div');
         qEl.className = 'answer-q';
-        qEl.textContent = q;
+        qEl.textContent = question;
         const aEl = document.createElement('div');
         aEl.className = 'answer-a';
-        aEl.textContent = a;
+        aEl.textContent = answer;
         item.appendChild(qEl);
         item.appendChild(aEl);
         list.appendChild(item);
       });
-
       goTo(3);
     }
 
