@@ -491,10 +491,10 @@
         <div class="pill">✦ 31 Dec · Midnight Edition · From Bhuvi</div>
         <h1>Happy New Year 2027, Rittu.</h1>
         <p>
-          If I ask what you want for the new year, I already know you’ll say
-          <strong style="color: var(--text);">“kuch nhi”</strong>… and we both know there is
-          always a whole story hiding inside that <strong style="color: var(--text);">“kuch nhi.”</strong>
-          So before 2027 starts, play this tiny game and let me know the uncommon parts of you.
+          If I ask what you want this year, I know you might say
+          <strong style="color: var(--text);">“kuch nhi”</strong> (nothing).
+          But I feel there is always a little more behind those two words.
+          So, Rittu, play this small game, answer a few fun questions, and tell me what would make your 2027 special.
         </p>
         <div class="btn-row">
           <button class="btn btn-primary" onclick="goTo(1)">Play the “Kuch Nhi” Game →</button>
@@ -507,7 +507,7 @@
       <div class="section-head">
         <div class="pill">Step 1 · Mini-Game</div>
         <h2>The “Kuch Nhi” Decoder</h2>
-        <p>Tap all 3 sealed envelopes to unlock your next step.</p>
+        <p>Tap each envelope to open it and read its message. Then continue when you’re ready.</p>
       </div>
 
       <div class="card-grid">
@@ -517,7 +517,7 @@
             <span class="card-badge">Tap to open</span>
           </div>
           <div class="card-reveal">
-            Decoded: It is never really nothing. It usually means <em>“ask me one more time gently and just listen.”</em> Noted for all of 2027, promise.
+            Decoded: Sometimes “kuch nhi” does not mean nothing. Maybe it means <em>“please ask me gently one more time, and listen.”</em> I’ll try to remember that throughout 2027.
           </div>
         </div>
 
@@ -527,7 +527,7 @@
             <span class="card-badge">Tap to open</span>
           </div>
           <div class="card-reveal">
-            Think of one small thing that calms you down or makes you smile that almost nobody notices. You’re going to share it on the next page.
+            Think of one little thing that makes you feel calm or happy. It can be something simple that other people may not notice. I’ll ask you about it on the next page.
           </div>
         </div>
 
@@ -537,14 +537,14 @@
             <span class="card-badge">Tap to unlock</span>
           </div>
           <div class="card-reveal">
-            <strong>Unlocked:</strong> One zero-excuses day out where you pick the food, the playlist, and the timing — and Bhuvi handles the rest.
+            <strong>Your coupon:</strong> One full day out together. You choose the food, music, and time. Bhuvi will take care of the rest.
           </div>
         </div>
       </div>
 
       <div class="btn-row">
         <button class="btn btn-ghost" onclick="goTo(0)">← Back</button>
-        <button class="btn btn-primary" id="to-questions-btn" onclick="goTo(2)">Open 5 Uncommon Questions →</button>
+        <button class="btn btn-primary" id="to-questions-btn" onclick="goTo(2)">Continue to 5 Questions →</button>
       </div>
     </section>
 
@@ -553,23 +553,23 @@
       <div class="section-head">
         <div class="pill">Step 2 · No “Kuch Nhi” Allowed</div>
         <h2>Tell Me More About You</h2>
-        <p>Not the boring favorite-color questions. Answer honestly so your final pass shows everything.</p>
+        <p>These are five simple questions about the little things that matter to you. Answer honestly. Your answers will appear on your New Year keepsake at the end.</p>
       </div>
 
       <form class="form-card" id="rittu-form" onsubmit="handleFinish(event)">
         <div class="field">
           <label for="q1">1. What does your “kuch nhi” actually mean most of the time?</label>
-          <textarea id="q1" placeholder="Be honest, Bhuvi is reading carefully..." required></textarea>
+          <textarea id="q1" placeholder="Tell me honestly. I’m listening..." required></textarea>
         </div>
 
         <div class="field">
           <label for="q2">2. One tiny habit or moment that instantly calms your mind?</label>
-          <input type="text" id="q2" placeholder="Something most people wouldn't guess..." required />
+          <input type="text" id="q2" placeholder="A small thing that makes you feel better..." required />
         </div>
 
         <div class="field">
           <label for="q3">3. A weird, secret, or uncommon wish you have for 2027?</label>
-          <input type="text" id="q3" placeholder="Big or tiny, anything counts..." required />
+          <input type="text" id="q3" placeholder="It can be a big wish or a tiny one..." required />
         </div>
 
         <div class="field">
@@ -584,7 +584,7 @@
 
         <div class="field">
           <label for="q5">5. One thing you want Bhuvi to notice or do more in 2027?</label>
-          <input type="text" id="q5" placeholder="No 'kuch nhi' allowed here..." required />
+          <input type="text" id="q5" placeholder="Tell me one thing you would like from me..." required />
         </div>
 
         <div class="error-msg" id="error-msg"></div>
@@ -602,7 +602,7 @@
         <div class="pass-header">
           <div class="pill" style="margin-bottom: 10px;">Official 2027 Keepsake Pass</div>
           <h2>Take a Screenshot &amp; Send It to Bhuvi</h2>
-          <p>Everything you unlocked &amp; answered — saved right here on one page.</p>
+          <p>Your answers and unlocked surprise are collected below. Take a screenshot if you want to keep this page.</p>
         </div>
 
         <div class="answer-list" id="answer-list"></div>
@@ -614,7 +614,7 @@
       </div>
 
       <div class="screenshot-banner">
-        📸 Screenshot this pass right now and send it to Bhuvi on WhatsApp!
+        📸 Take a screenshot of your keepsake and send it to Bhuvi on WhatsApp.
       </div>
 
       <div class="btn-row" style="margin-top: 18px;">
